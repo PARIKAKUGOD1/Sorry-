@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry My Love 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Matrix background */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        /* Main content overlay */
+        .content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .sorry-container {
+            background: linear-gradient(145deg, rgba(255, 182, 193, 0.15), rgba(255, 105, 180, 0.15));
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2);
+            animation: float 6s ease-in-out infinite;
+            max-width: 800px;
+            width: 90%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .heart {
+            font-size: 60px;
+            color: #ff69b4;
+            animation: heartbeat 2s infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 105, 180, 0.8); }
+            to { text-shadow: 0 0 30px rgba(255, 105, 180, 1), 0 0 40px rgba(255, 105, 180, 0.8); }
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            color: #ffb6c1;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeIn 3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sleeping-emoji {
+            font-size: 40px;
+            animation: bounce 2s infinite;
+            margin: 0 10px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        
+        .love-button {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .love-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+        }
+        
+        .beg-button {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+            animation: wiggle 2s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        
+        .beg-button:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.6);
+        }
+        
+        #sorry-explosion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+        
+        .sorry-text {
+            position: absolute;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            font-size: 2rem;
+            color: #ff69b4;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+            animation: explodeSorry 3s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes explodeSorry {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.8) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 15;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .made-with-love {
+            color: #ffb6c1;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            animation: fadeIn 4s ease-in;
+        }
+        
+        .signature {
+            color: #ff69b4;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        /* Floating hearts */
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.8);
+            animation: floatUp 8s infinite linear;
+            pointer-events: none;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 15px;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .message { font-size: 1.1rem; }
+            .sorry-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    
+    <div class="content">
+        <div class="sorry-container">
+            <div class="heart">💕</div>
+            <h1 class="title">I'm So Sorry Tanvi!</h1>
+            <div class="message">
+                <p>Hey Tanvi, I was sleeping like a baby <span class="sleeping-emoji">😴</span> and I missed your messages...</p>
+                <br>
+                <p>But you know what? Even in my dreams, you're the most important person in my world! 🌍✨</p>
+                <br>
+                <p>You mean everything to me Tanvi, and I never want you to feel ignored or forgotten. You're my sunshine, my happiness, my everything! 🌟</p>
+                <br>
+                <p>Can you forgive your sleepy boyfriend who loves you more than words can say? 🥺💖</p>
+            </div>
+            <button class="love-button" onclick="showLove()">Click for Extra Love! 💕</button>
+            
+            <div style="margin-top: 40px;">
+                <button class="beg-button" onclick="begForForgiveness()">Make Him Beg For It! 😈</button>
+            </div>
+        </div>
+        
+        <!-- Sorry explosion container -->
+        <div id="sorry-explosion"></div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p class="made-with-love">I made this website with love for you babe 💕</p>
+            <p class="signature">Made by Amit ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Matrix background effect with "SORRY" text
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        const matrixText = 'SORRY';
+        const fontSize = 18;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#ff69b4';
+            ctx.font = fontSize + 'px Courier New';
+            ctx.shadowColor = '#ff69b4';
+            ctx.shadowBlur = 10;
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixText[Math.floor(Math.random() * matrixText.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 80);
+        
+        // Floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = Math.random() > 0.5 ? '💕' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        setInterval(createFloatingHeart, 2000);
+        
+        // Love button interaction
+        function showLove() {
+            // Create sparkles
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createSparkle();
+                }, i * 100);
+            }
+            
+            // Change message temporarily
+            const button = document.querySelector('.love-button');
+            const originalText = button.innerHTML;
+            button.innerHTML = 'I Love You Too! 💕';
+            button.style.background = 'linear-gradient(45deg, #ff1493, #ff69b4)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = 'linear-gradient(45deg, #ff69b4, #ff1493)';
+            }, 3000);
+        }
+        
+        // Beg for forgiveness function
+        function begForForgiveness() {
+            const sorryMessages = [
+                'SORRY TANVI! 😭', 'FORGIVE ME! 🥺', 'PLEASE TANVI! 💔', 'I\'M SO SORRY! 😢',
+                'TANVI PLEASE! 🙏', 'I LOVE YOU TANVI! 💕', 'DON\'T BE MAD! 😥',
+                'I\'M BEGGING TANVI! 🧎‍♂️', 'SORRY SORRY! 💖', 'PLEEEEASE TANVI! 🥹',
+                'I MESSED UP! 😰', 'FORGIVE YOUR AMIT! 💝', 'SORRY BABE! 🌹',
+                'I\'LL DO ANYTHING TANVI! 💐', 'PRETTY PLEASE! ✨', 'SORRY MY LOVE! 💜'
+            ];
+            
+            const button = document.querySelector('.beg-button');
+            button.innerHTML = 'MORE! MORE! 😈';
+            button.style.background = 'linear-gradient(45deg, #ff1493, #8a2be2)';
+            
+            // Create explosion of sorry messages
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createSorryText(sorryMessages[Math.floor(Math.random() * sorryMessages.length)]);
+                }, i * 150);
+            }
+            
+            setTimeout(() => {
+                button.innerHTML = 'Make Him Beg For It! 😈';
+                button.style.background = 'linear-gradient(45deg, #8a2be2, #da70d6)';
+            }, 5000);
+        }
+        
+        function createSorryText(text) {
+            const sorryDiv = document.createElement('div');
+            sorryDiv.className = 'sorry-text';
+            sorryDiv.innerHTML = text;
+            
+            // Random position
+            sorryDiv.style.left = Math.random() * 80 + 10 + '%';
+            sorryDiv.style.top = Math.random() * 80 + 10 + '%';
+            
+            // Random colors
+            const colors = ['#ff69b4', '#ff1493', '#da70d6', '#8a2be2', '#ff6347', '#ffd700'];
+            sorryDiv.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Random size
+            const sizes = ['1.5rem', '2rem', '2.5rem', '3rem'];
+            sorryDiv.style.fontSize = sizes[Math.floor(Math.random() * sizes.length)];
+            
+            document.getElementById('sorry-explosion').appendChild(sorryDiv);
+            
+            setTimeout(() => {
+                sorryDiv.remove();
+            }, 3000);
+        }
+        
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+        
+        // Auto-generate some initial sparkles
+        setTimeout(() => {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createSparkle, i * 200);
+            }
+        }, 1000);
+    </script>
+</body>
+  </html>
